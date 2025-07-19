@@ -1,0 +1,8 @@
+.venv
+.idea/
+
+config.py
+
+debug_local.session
+my_bot.session
+
