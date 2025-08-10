@@ -5,4 +5,5 @@ config.py
 
 debug_local.session
 my_bot.session
+my_echo_bot.session
 
