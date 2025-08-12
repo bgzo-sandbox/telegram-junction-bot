@@ -116,7 +116,8 @@ async def main():
     await init_database(config.channels)
     while True:
         await fetch_and_store_latest_ids(config)
-        await asyncio.sleep(1800)  # 1800秒=30分钟
+        # 每小时检查一次频道最新消息 ID
+        await asyncio.sleep(3600)
 
 if __name__ == "__main__":
     asyncio.run(main())
