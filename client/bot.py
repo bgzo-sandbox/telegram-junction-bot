@@ -25,8 +25,10 @@ async def echo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     await update.message.reply_text(user_text)
     print(f"已回复: {user_text}")
 
-async def send_message_to_user(user_id: int, message: str):
-    application = Application.builder().token(config.BOT_TOKEN).build()
+async def send_message_to_user(user_id: str, message: str):
+    application = (Application.builder()
+                .proxy("socks5://192.168.31.20:10800")
+               .token(config.BOT_TOKEN).build())
     await application.bot.send_message(chat_id=config.config_user, text=message)
 
 def main() -> None:
