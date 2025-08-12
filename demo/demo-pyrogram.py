@@ -7,9 +7,8 @@
 """
 import asyncio
 
-from pyrogram import Client
+from config import config
 
-import config
 
 async def send_meesage():
     async with Client("my_bot",
