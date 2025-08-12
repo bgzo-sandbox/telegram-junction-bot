@@ -5,11 +5,55 @@
 @Date : 2025-08-12
 @Links : https://github.com/bGZo
 """
+from typing import List
+
 import yaml
 import asyncio
+from sqlalchemy import create_engine, Column, Integer, String
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
 
-import demo.channel_monitor
+import client.channel_monitor
 
+# 定义数据库连接
+engine = create_engine('sqlite:///demo.db', echo=True)
+Base = declarative_base()
+
+# 定义一个示例模型（表）
+class Channel(Base):
+    __tablename__ = 'channel_lastest_id'
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    message_id = Column(Integer)
+
+# 创建表
+Base.metadata.create_all(engine)
+
+# 创建会话
+Session = sessionmaker(bind=engine)
+session = Session()
+
+def init_db():
+    pass
+
+def create_table():
+    pass
+
+def insert_channel(name, message_id):
+    new_user = Channel(name=name, message_id=message_id)
+    session.add(new_user)
+    session.commit()
+
+def query_all_channel():
+    return session.query(Channel).all()
+
+
+def update_user(channel_id, message_id):
+    channel = session.query(Channel).filter(Channel.id == channel_id).first()
+    if channel:
+        channel.message_id = message_id
+        session.commit()
+# 数据库操作
 
 class Config:
     def __init__(self, channels, api_id, api_hash, bot_token):
@@ -30,13 +74,30 @@ def get_config_list() -> Config:
         bot_token = config.get('BOT_TOKEN', '')
         return Config(channels, api_id, api_hash, bot_token)
 
+async def init_database(channels: List[str]):
+    for channel_id in channels:
+        # 检查是否已存在该频道
+        existing_channel = session.query(Channel).filter(Channel.name == channel_id).first()
+        if not existing_channel:
+            message_id = await client.channel_monitor.get_channel_latest_id(channel_id)
+            # 如果不存在，则插入新频道
+            insert_channel(name=channel_id, message_id=message_id)
+
+async def fetch_and_store_latest_ids(config: Config):
+    for channel_id in config.channels:
+        latest_id = await client.channel_monitor.get_channel_latest_id(channel_id)
+        print(f"频道 {channel_id} 的最新消息 ID: {latest_id}")
+        # 更新数据库中的最新消息 ID
+        update_user(channel_id, latest_id)
+        print(f"已更新频道 {channel_id} 的最新消息 ID 为 {latest_id}")
+
 async def main():
     config = get_config_list()
-    print(f"读取配置:{config}")
-    for channel_id in config.channels:
-        print(f"获取频道 {channel_id} 的最新消息链接...")
-        id = await demo.channel_monitor.get_channel_latest_id(channel_id)
-        print(f"获取频道 {channel_id} 的最新消息链接为{id}")
+    print(f"读取配置:{config}, 初始化数据库")
+    await init_database(config.channels)
+    while True:
+        await fetch_and_store_latest_ids(config)
+        await asyncio.sleep(1800)  # 1800秒=30分钟
 
 if __name__ == "__main__":
     asyncio.run(main())
