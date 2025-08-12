@@ -52,8 +52,8 @@ def query_all_channel():
 def query_by_name(name:str) -> list[type[Channel]]:
     return session.query(Channel).filter(Channel.name == name).all()
 
-def update_channel(channel_id, message_id):
-    channel = session.query(Channel).filter(Channel.id == channel_id).first()
+def update_channel(channel_name, message_id):
+    channel = session.query(Channel).filter(Channel.name == channel_name).first()
     if channel:
         channel.message_id = message_id
         session.commit()
@@ -109,7 +109,6 @@ async def fetch_and_store_latest_ids(config: Config):
                 # 更新数据库中的最新消息 ID
                 update_channel(channel_id, latest_id)
                 print(f"已更新频道 {channel_id} 的最新消息 ID 为 {latest_id}")
-                await client.bot.send_message_to_user(config_file.config_user, f"已更新频道 {channel_id} 的最新消息 ID 为 {latest_id}")
 
 async def main():
     config = get_config_list()
