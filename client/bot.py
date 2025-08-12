@@ -5,8 +5,9 @@
 @Date : 2025-07-20
 @Links : https://github.com/bGZo
 """
+import asyncio
 import logging
-import config
+import config.config as config
 from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
 
@@ -18,11 +19,15 @@ logging.basicConfig(
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 async def echo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """这个处理器会响应所有私聊中的文本消息，并用同样的内容进行回复。"""
+    """这个处理器会响应所有私聊中的��本消息，并用同样的内容进行回复。"""
     user_text = update.message.text
     print(f"收到来自 {update.effective_user.first_name} 的消息: {user_text}")
     await update.message.reply_text(user_text)
     print(f"已回复: {user_text}")
+
+async def send_message_to_user(user_id: int, message: str):
+    application = Application.builder().token(config.BOT_TOKEN).build()
+    await application.bot.send_message(chat_id=config.config_user, text=message)
 
 def main() -> None:
     """启动机器人。"""
@@ -39,5 +44,11 @@ def main() -> None:
     application.run_polling()
     print("机器人已停止。")
 
+
+async def hello():
+    await send_message_to_user(config.config_user, "hello")
+
+
 if __name__ == "__main__":
-    main()
+    # main()
+    asyncio.run(hello())
