@@ -2,6 +2,8 @@
 
 This telegram bot is a replacement for @junction_bot.
 
+Check what channel following via: https://github.com/bGZo/playground/blob/2025/08/telegram-index-bot-python/config/channels.yaml
+
 ## Quick Start
 
 ### Run background
