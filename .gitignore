@@ -33,6 +33,8 @@ my_bot.session
 my_echo_bot.session
 debug_local.session
 demo.db
+config/secert.yaml
+
 
 
 # Python

@@ -15,7 +15,7 @@ from sqlalchemy.orm import sessionmaker
 
 import client.channel_monitor
 import client.bot
-import config.config as config_file
+import config.config as config
 
 # 定义数据库连接
 engine = create_engine('sqlite:///demo.db', echo=True)
@@ -59,24 +59,17 @@ def update_channel(channel_name, message_id):
         session.commit()
 # 数据库操作
 
-class Config:
-    def __init__(self, channels, api_id, api_hash, bot_token):
-        self.channels = channels
-        self.api_id = api_id
-        self.api_hash = api_hash
-        self.bot_token = bot_token
-
-    def __repr__(self):
-        return f"Config(channels={self.channels}, api_id={self.api_id}, api_hash={self.api_hash}, bot_token={self.bot_token})"
-
-def get_config_list() -> Config:
-    with open('config/channels.yaml', 'r', encoding='utf-8') as f:
-        config = yaml.safe_load(f)
-        channels = config.get('channels', [])
-        api_id = config.get('API_ID', '')
-        api_hash = config.get('API_HASH', '')
-        bot_token = config.get('BOT_TOKEN', '')
-        return Config(channels, api_id, api_hash, bot_token)
+def get_config_list() -> config.Config:
+    with open('config/channels.yaml', 'r', encoding='utf-8') as f1:
+        config_file = yaml.safe_load(f1)
+        channels = config_file.get('channels', [])
+        with open('config/secert.yaml', 'r', encoding='utf-8') as f2:
+            config_file = yaml.safe_load(f2)
+            api_id = config_file.get('API_ID', '')
+            api_hash = config_file.get('API_HASH', '')
+            bot_token = config_file.get('BOT_TOKEN', '')
+            target_user = config_file.get('TARGET_USER', '')
+        return config.Config(channels, api_id, api_hash, bot_token, target_user)
 
 async def init_database(channels: List[str]):
     for channel_id in channels:
@@ -87,7 +80,7 @@ async def init_database(channels: List[str]):
             # 如果不存在，则插入新频道
             insert_channel(name=channel_id, message_id=message_id)
 
-async def fetch_and_store_latest_ids(config: Config):
+async def fetch_and_store_latest_ids(config: config.Config):
     for channel_id in config.channels:
         latest_id = await client.channel_monitor.get_channel_latest_id(channel_id)
         print(f"频道 {channel_id} 的最新消息 ID: {latest_id}")
@@ -105,13 +98,20 @@ async def fetch_and_store_latest_ids(config: Config):
                 for msg_id in range(old_id+1, latest_id+1):
                     notification_url = f"http://t.me/{channel_id}/{msg_id}"
                     # print(notification_url)
-                    await client.bot.send_message_to_user(config_file.config_user, notification_url)
+                    await client.bot.send_message_to_user(config.config_user, notification_url)
                 # 更新数据库中的最新消息 ID
                 update_channel(channel_id, latest_id)
                 print(f"已更新频道 {channel_id} 的最新消息 ID 为 {latest_id}")
 
+def init_config(target: config.Config):
+    config.API_ID = target.api_id
+    config.API_HASH = target.api_hash
+    config.BOT_TOKEN = target.bot_token
+    config.config_user = target.target_user
+
 async def main():
     config = get_config_list()
+    init_config(config)
     print(f"读取配置:{config}, 初始化数据库")
     await init_database(config.channels)
     while True:
