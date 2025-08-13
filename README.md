@@ -1,5 +1,7 @@
 # 独立博主索引计划
 
+This telegram bot is a replacement for @junction_bot.
+
 ## Quick Start
 
 ### Run background
