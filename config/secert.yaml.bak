@@ -1,0 +1,8 @@
+# 应用 app_id
+API_ID: ""
+# 应用 app_hash
+API_HASH: ""
+# 机器人 TOKEN
+BOT_TOKEN: "xxx:xxx"
+# 通知用户
+TARGET_USER: ""

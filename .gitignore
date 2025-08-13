@@ -21,7 +21,6 @@ dist/
 build/
 
 
-config/config.py
 # Java
 *.class
 *.jar
