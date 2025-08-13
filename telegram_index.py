@@ -5,6 +5,7 @@
 @Date : 2025-08-12
 @Links : https://github.com/bGZo
 """
+import os
 from typing import List, Any
 
 import yaml
@@ -60,10 +61,11 @@ def update_channel(channel_name, message_id):
 # 数据库操作
 
 def get_config_list() -> config.Config:
-    with open('config/channels.yaml', 'r', encoding='utf-8') as f1:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(BASE_DIR, 'config', 'channels.yaml'), 'r', encoding='utf-8') as f1:
         config_file = yaml.safe_load(f1)
         channels = config_file.get('channels', [])
-        with open('config/secert.yaml', 'r', encoding='utf-8') as f2:
+        with open(os.path.join(BASE_DIR, 'config', 'secert.yaml'), 'r', encoding='utf-8') as f2:
             config_file = yaml.safe_load(f2)
             api_id = config_file.get('API_ID', '')
             api_hash = config_file.get('API_HASH', '')
