@@ -6,7 +6,7 @@
 @Links : https://github.com/bGZo
 """
 import os
-from typing import List, Any
+from typing import List
 
 import yaml
 import asyncio
@@ -21,6 +21,7 @@ import config.config as config
 # 定义数据库连接
 engine = create_engine('sqlite:///demo.db', echo=True)
 Base = declarative_base()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # 定义一个示例模型（表）
 class Channel(Base):
@@ -61,7 +62,6 @@ def update_channel(channel_name, message_id):
 # 数据库操作
 
 def get_config_list() -> config.Config:
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(BASE_DIR, 'config', 'channels.yaml'), 'r', encoding='utf-8') as f1:
         config_file = yaml.safe_load(f1)
         channels = config_file.get('channels', [])
@@ -82,8 +82,8 @@ async def init_database(channels: List[str]):
             # 如果不存在，则插入新频道
             insert_channel(name=channel_id, message_id=message_id)
 
-async def fetch_and_store_latest_ids(config: config.Config):
-    for channel_id in config.channels:
+async def fetch_and_store_latest_ids(config_file: config.Config):
+    for channel_id in config_file.channels:
         latest_id = await client.channel_monitor.get_channel_latest_id(channel_id)
         print(f"频道 {channel_id} 的最新消息 ID: {latest_id}")
 
@@ -112,12 +112,12 @@ def init_config(target: config.Config):
     config.config_user = target.target_user
 
 async def main():
-    config = get_config_list()
-    init_config(config)
+    config_file = get_config_list()
+    init_config(config_file)
     print(f"读取配置:{config}, 初始化数据库")
-    await init_database(config.channels)
+    await init_database(config_file.channels)
     while True:
-        await fetch_and_store_latest_ids(config)
+        await fetch_and_store_latest_ids(config_file)
         # 每小时检查一次频道最新消息 ID
         await asyncio.sleep(3600)
 
