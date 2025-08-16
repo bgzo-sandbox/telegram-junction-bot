@@ -1,10 +1,17 @@
+# 频道挑选原则：
+# 1. 频率不能过高；
+# 2. 内容应该侧重个人表达，观点，而不是尽是机构的文章；
+#    例如：内容不能全是转载的文章；
+
 channels:
+  # - MothLib               # 飛蛾書庫（机构文章）
+  # - opencfdchannel        # 开源社区（已经被猫猫的照片洗了）
+  - imbGZo                # Cast
   - vvb2060Channel        # 南宫雪珊
   - laike9m_ch            # 查询精神状态
   - milkice_portal        # Milkice's NG
   - nt_cubic              # NT³的自吹自擂
   - laiskynotes           # Laisky's Notes
-  - imbGZo                # Cast
   - pillarsalt            # AwesomeVisa
   - WebNoteslah           # 小道消息
   - intheflux             # In The Flux
@@ -29,4 +36,27 @@ channels:
   - aboutrss              # ALL About RSS
   - streams1024           # Streams 1024
   - xqradio               # 西乔的海盗电台🤪
+  - limisay               # 厘米碎碎念
+  - onesees               # 🌟 一览
+  - ShuChann              # 风铃轻响，捕梦入眠
+  - culturenlife          # 文娱生活
+  - french_excerpt        # 法国文学
+  - mikuri520             # BennyThink's Blog
+  - codedump_notes        # codedump的电报频道
+  - iyouport              # Iyouport
+  - illusory_world        # 不存在的世界
+  - roam_around           # 走来走去 Roam around
+  - lover_links           # 扫地僧º笔记
+  - horseim               # 游山打猎·读记日本
+  - ajianshelter          # 健在的防空洞
+  - muddy_cat             # 泥中语
+  - bupt_moe              # bupt.moe
+  - writing_discuss       # 写作交流
+  - hobi568               # 何必日語
+  - misakatech            # 科技圈的日常
+  - theplaceofthinking    # 无名之地
+  - Piyano_blog           # Piyano's Blog
+  - fakeye                # 不求甚解
+  - vitamineEpodcast      # 维生素E|经济学哲学知识分享播客
+  - forwardlikehell       # 小破不入渠🌏
 
