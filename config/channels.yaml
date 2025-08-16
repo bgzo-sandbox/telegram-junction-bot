@@ -43,6 +43,8 @@
 # https://t.me/unigram                      # Unigram News
 # https://t.me/TabSwitch                    # [XPOSED] 百度贴吧
 # https://t.me/apple_music_alac             # Apple Music Downloader
+# https://t.me/ArchLinuxTaiwan              # Arch Linux Taiwan
+# https://t.me/gblwjb                       # iOS真后台
 #
 #
 # [2] 还有一类频道，发布网络梗图，表情包，如：
@@ -65,6 +67,9 @@
 # https://t.me/archcn_jokes                 # Arch Linux CN 梗
 # https://t.me/colonized_people             # 拳殖猎人🐺
 # https://t.me/ibuki_Kitakubu               # ibuki🏖🔭🎮帰宅部
+# https://t.me/dododolidadada               # 警察這裡有大麻🌿
+# https://t.me/WjwOfficial                  # ( ﾟ∀。) Official
+#
 #
 #
 #
@@ -106,6 +111,13 @@
 # https://t.me/+7zSmwVPG3d9kNDQ1            # 黒ネズミたち | Collections
 # https://t.me/newslab2020                  # 新闻实验室
 # https://t.me/kostyalair                   # Kostya’s Lair
+# https://t.me/bookcn                       # 读舍 FM
+# https://t.me/StickersXJBG                 # TG表情包推送总部
+# https://t.me/PrivateASMR                  # 私藏ASMR | Private ASMR
+# https://t.me/texon_channel_real           # Texon Network
+# https://t.me/lilithraws                   # Lilith Raws
+# https://t.me/LDList                       # 🌟链接收藏
+# https://t.me/LDStores                     # 稀奇古怪的仓库收藏
 #
 #
 # [4] 还有非常多为国内社交媒体搬运的内容，体量巨大，内容质量参差不齐，统一放在这里：
@@ -117,11 +129,21 @@
 # https://t.me/weibo_read                   # 微博精选
 # https://t.me/weibo_1                      # 今日微博
 # https://t.me/mightyflame                  # 知乎暴论
+# https://t.me/reddit_one                   # Reddit 精选
 #
 #
 # [5] 还有一些频道因为种种原因，已被我划分到不适合订阅的列表，请自行取舍：
 # https://t.me/opencfdchannel         # 开源社区（已经被猫猫的照片洗了）
 # https://t.me/useless_project_ideas  # 程序员之家
+#
+#
+# [6] 还有一些频道因为种种原因，选择清空内容，请自行取舍：
+# https://t.me/talkjfh                      # 废话集 ℠
+# https://tgstat.com/channel/id1182137530   # My Telegram Channel
+# https://t.me/duzheshuzhai                 # 读者书摘
+# https://t.me/HCT_Giantfrisbee             # 光卡的网络斗士培训班
+# https://t.me/theguideoftelegram           # 老司机必备工具箱
+
 
 channels:
   - imbGZo                # Cast
@@ -205,4 +227,13 @@ channels:
   - zeong                     # 个立激群
   - personal_hub              # 心灵魔法站
   - bigwalnut                 # 地心引力
+  - SteamVents                # Alien外星人
+  - blogrsslist               # 独立博客全订阅
+  - justfNew                  # Justf News
+  - slowposts                 # 随手分享啦
+  - peekfun                   # 拾趣
+  - FindBlog                  # Find Blog👁发现博客
+  - gaojiriji                 # 搞机日记
+  - fuckCCPfuckGFW            # 莫得感情的公民
+  - LptTech                   # AI中文社区
 
