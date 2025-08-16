@@ -24,6 +24,21 @@
 # https://t.me/citizen_united               # 行动派公民联盟
 # https://t.me/freedom_watch                # 行动派公民联盟（马甲版）
 # https://t.me/feminist_watch               # 推特翻译（马甲版）
+# https://t.me/ks_merlin                    # 路由固件发布（KoolCenter Merlin Firmware）
+# https://t.me/surfboardnews                # Surfboard News
+# https://t.me/ShadowrocketNews             # Shadowrocket News
+# https://t.me/openani                      # Ani 闲聊群
+# https://t.me/dyoo_public                  # Dyoo公开频道 （抖音模块）
+# https://t.me/FreedomPlugin                # Dyoo公开频道 （抖音模块）
+# https://t.me/c001apk                      # 酷安二改RandomFree
+# https://t.me/ccapps                       # See反馈
+# https://t.me/zhiliao                      # 知了
+# https://t.me/jiao_long                    # 青龙面板 蛟龙
+# https://t.me/                             # Skyhand的猪手圈-通知频道
+# https://t.me/AyraProject                  # Ayra's Project Channel(OneUI 移植)
+# https://t.me/LuckyTool                    # LuckyTool
+# https://t.me/uYouEnhanced                 # uYouEnhanced (EN)
+#
 #
 #
 #
@@ -62,10 +77,12 @@
 # https://t.me/Enj0ysh4ring         # 雨后天晴
 # https://t.me/zhang3meme           # 张三botの烂梗研究所
 # https://t.me/acgziyuanzhan        # 涩涩私藏馆|NSFW
+# https://t.me/+7zSmwVPG3d9kNDQ1    # 黒ネズミたち | Collections
 #
 #
 # 还有一些频道因为种种原因，已被我划分到不适合订阅的列表，请自行取舍：
-# https://t.me/opencfdchannel # 开源社区（已经被猫猫的照片洗了）
+# https://t.me/opencfdchannel         # 开源社区（已经被猫猫的照片洗了）
+# https://t.me/useless_project_ideas  # 程序员之家
 
 channels:
   - imbGZo                # Cast
@@ -129,4 +146,12 @@ channels:
   - jp_study              # 日语学习
   - readgoods             # 值得一看的文章
   - freedom_watch         # 政治观察
+  - bbbababb                  # 白老师今天都看了啥
+  - olivida                   # Livid 的频道
+  - bunte_Welt                # 缤纷世界的彩色冒险
+  - ajiansblog                # 健在的博客 ｜ ajian’s blog
+  - NewWorldObservationLog    # 新·世界观察日志
+  - saveweb                   # Save The Web Project
+  - usr_bin_cat               # 🐱 Ch. | (c) 2021 北京万里🐼科技
+  - huruanhuying              # 汗牛充栋
 
