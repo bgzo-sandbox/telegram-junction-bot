@@ -29,7 +29,7 @@ async def send_message_to_user(user_id: str, message: str):
     application = (Application.builder()
                 .proxy("socks5://192.168.31.20:10800")
                .token(config.BOT_TOKEN).build())
-    await application.bot.send_message(chat_id=config.config_user, text=message)
+    await application.bot.send_message(chat_id=user_id, text=message)
 
 def main() -> None:
     """启动机器人。"""
@@ -48,7 +48,7 @@ def main() -> None:
 
 
 async def hello():
-    await send_message_to_user(config.config_user, "hello")
+    await send_message_to_user("@junction_bot_channel", "Hello world from bot!")
 
 
 if __name__ == "__main__":

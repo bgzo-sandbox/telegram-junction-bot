@@ -5,4 +5,4 @@ API_HASH: ""
 # 机器人 TOKEN
 BOT_TOKEN: "xxx:xxx"
 # 通知用户
-TARGET_USER: ""
+TARGET_USER: "@junction_bot_channel"
