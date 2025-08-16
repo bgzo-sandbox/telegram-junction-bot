@@ -1,9 +1,9 @@
-# 频道挑选原则：
+# [0] 频道订阅原则：
 # 1. 频率不能过高；
 # 2. 内容应该侧重个人表达，观点，而不是尽是机构的文章 / 转载的文章；
-#    例如：@MothLib              # 飛蛾書庫（机构文章）
+#    例如：@MothLib                          # 飛蛾書庫（机构文章）
 #
-# 还有一些频道属于产品/社区的发布频道，主要更新发布日志，比如：
+# [1] 还有一些频道属于产品/社区的发布频道，主要更新发布日志，比如：
 # https://t.me/Tyranor                      # Tyranor 模拟器
 # https://t.me/PicACG                       # 嗶咔漫畫
 # https://t.me/changfengbox                 # 微信公众号下载工具
@@ -12,7 +12,7 @@
 # https://t.me/v2rss                        # 期待
 # https://t.me/fndroid_news                 # Fndroid的日常
 # https://t.me/LSPosed                      # LSPosed
-# https://t.me/cangku_official              # 绅士仓库公告栏
+# https://t.me/cangku_official              # [XPOSED] 绅士仓库公告栏
 # https://t.me/MtFwiki                      # MtF.wiki 中文频道
 # https://t.me/imgchr                       # 路过图床 imgse.com
 # https://t.me/ClashR_for_Windows_Channel   # Clash for Windows 汉化公告板
@@ -32,17 +32,43 @@
 # https://t.me/FreedomPlugin                # Dyoo公开频道 （抖音模块）
 # https://t.me/c001apk                      # 酷安二改RandomFree
 # https://t.me/ccapps                       # See反馈
-# https://t.me/zhiliao                      # 知了
+# https://t.me/zhiliao                      # [XPOSED] 知了
 # https://t.me/jiao_long                    # 青龙面板 蛟龙
-# https://t.me/                             # Skyhand的猪手圈-通知频道
+# https://t.me/                             # [XPOSED] Skyhand的猪手圈-通知频道
 # https://t.me/AyraProject                  # Ayra's Project Channel(OneUI 移植)
-# https://t.me/LuckyTool                    # LuckyTool
+# https://t.me/LuckyTool                    # [XPOSED] LuckyTool
 # https://t.me/uYouEnhanced                 # uYouEnhanced (EN)
+# https://t.me/TwiFucker                    # [XPOSED]TwiFucker
+# https://t.me/tgx_android                  # Telegram X
+# https://t.me/unigram                      # Unigram News
+# https://t.me/TabSwitch                    # [XPOSED] 百度贴吧
+# https://t.me/apple_music_alac             # Apple Music Downloader
+#
+#
+# [2] 还有一类频道，发布网络梗图，表情包，如：
+# https://t.me/FoolishTraceWind             # Foolish TraceWind
+# https://t.me/JISFW                        # 〄FW
+# https://t.me/pingrangTV                   # 平壤卫视
+# https://t.me/bestmemes                    # Memes
+# https://t.me/woshadiao                    # 每日沙雕墙
+# https://t.me/xinjingdaily                 # 心惊报
+# https://t.me/wtmsd                        # 🔮 奇闻异录 与 沙雕时刻 meme collection
+# https://t.me/sarcastticmemes              # 🎙sᴀʀᴄᴀsᴛɪᴄ ᴍᴇᴍᴇs™
+# https://t.me/GuGuGuChannel                # 咕咕咕 卖掉了~
+# https://t.me/ruheyushadiaoxiangchu        # 如何与沙雕相处
+# https://t.me/dev_meme                     # Dev Meme / devmeme
+# https://t.me/programmer_humor             # Programmer Humor
+# https://t.me/dirty_humour                 # Dirty humour™
+# https://t.me/ohmyusers                    # Oh! My users🤣
+# https://t.me/programmerjokes              # Programmer Jokes
+# https://t.me/RocheLimit                   # 洛希极限
+# https://t.me/archcn_jokes                 # Arch Linux CN 梗
+# https://t.me/colonized_people             # 拳殖猎人🐺
+# https://t.me/ibuki_Kitakubu               # ibuki🏖🔭🎮帰宅部
 #
 #
 #
-#
-# 还有一些频道因为停更时间过长(> 1 year)，已经不在适合占用你的免费订阅额度，我把他们放在下面：
+# [3] 还有一些频道因为停更时间过长(> 1 year)，已经不在适合占用你的免费订阅额度，我把他们放在下面：
 # https://t.me/ceylan_podcast       # 锡兰Ceylan 独家《深呼锡》音频~
 # https://t.me/TGgeek               # 𝗧𝗚𝗴𝗲𝗲𝗸 ♾ TG极客
 # https://t.me/gotoshare            # 程序员资源分享频道（耗子叔已离世）
@@ -78,6 +104,9 @@
 # https://t.me/zhang3meme           # 张三botの烂梗研究所
 # https://t.me/acgziyuanzhan        # 涩涩私藏馆|NSFW
 # https://t.me/+7zSmwVPG3d9kNDQ1    # 黒ネズミたち | Collections
+# https://t.me/newslab2020          # 新闻实验室
+# https://t.me/kostyalair           # Kostya’s Lair
+#
 #
 #
 # 还有一些频道因为种种原因，已被我划分到不适合订阅的列表，请自行取舍：
@@ -154,4 +183,16 @@ channels:
   - saveweb                   # Save The Web Project
   - usr_bin_cat               # 🐱 Ch. | (c) 2021 北京万里🐼科技
   - huruanhuying              # 汗牛充栋
+  - LinsBookA                 # 笔记本：Lin's 文字世界 : 个人见闻/B站视频/网络见闻
+  - rynif                     # &'a ::rynco::UntitledChannel
+  - Laoself                   # Laoself 🦠
+  - alansbox                  # Alan的小纸箱
+  - AppleNuts                 #  Apple Nuts
+  - yzqzss_note               # yzqzss|一座桥在水上's Note
+  - atashare                  # 鲲的碎碎念
+  - sohadays                  # Soha 的日常
+  - DBinKBB                   # DBin_K 🤯 Tingle 灵光一闪 💡
+  - zeong                     # 个立激群
+  - personal_hub              # 心灵魔法站
+  - bigwalnut                 # 地心引力
 
