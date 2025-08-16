@@ -1,11 +1,73 @@
 # 频道挑选原则：
 # 1. 频率不能过高；
-# 2. 内容应该侧重个人表达，观点，而不是尽是机构的文章；
-#    例如：内容不能全是转载的文章；
+# 2. 内容应该侧重个人表达，观点，而不是尽是机构的文章 / 转载的文章；
+#    例如：@MothLib              # 飛蛾書庫（机构文章）
+#
+# 还有一些频道属于产品/社区的发布频道，主要更新发布日志，比如：
+# https://t.me/Tyranor                      # Tyranor 模拟器
+# https://t.me/PicACG                       # 嗶咔漫畫
+# https://t.me/changfengbox                 # 微信公众号下载工具
+# https://t.me/alist_news                   # Alist New
+# https://t.me/tblite                       # 贴吧 Lite 通知频道🔈
+# https://t.me/v2rss                        # 期待
+# https://t.me/fndroid_news                 # Fndroid的日常
+# https://t.me/LSPosed                      # LSPosed
+# https://t.me/cangku_official              # 绅士仓库公告栏
+# https://t.me/MtFwiki                      # MtF.wiki 中文频道
+# https://t.me/imgchr                       # 路过图床 imgse.com
+# https://t.me/ClashR_for_Windows_Channel   # Clash for Windows 汉化公告板
+# https://t.me/rsshub                       # RSSHub - Everything is RSSible
+# https://t.me/TVBoxOSC                     # TVBox开发版
+# https://t.me/MihonReleases                # Mihon Releases
+# https://t.me/archlinuxcn                  # Arch Linux Chinese Messages
+# https://t.me/danjuanclub                  # 蛋卷俱乐部（睡前消息）
+# https://t.me/citizen_united               # 行动派公民联盟
+# https://t.me/freedom_watch                # 行动派公民联盟（马甲版）
+# https://t.me/feminist_watch               # 推特翻译（马甲版）
+#
+#
+#
+# 还有一些频道因为停更时间过长(> 1 year)，已经不在适合占用你的免费订阅额度，我把他们放在下面：
+# https://t.me/ceylan_podcast       # 锡兰Ceylan 独家《深呼锡》音频~
+# https://t.me/TGgeek               # 𝗧𝗚𝗴𝗲𝗲𝗸 ♾ TG极客
+# https://t.me/gotoshare            # 程序员资源分享频道（耗子叔已离世）
+# https://t.me/yinghexiaozu         # 硬核小卒
+# https://t.me/dejavuBlog           # Dejavu's Blog（已去当兵）
+# https://t.me/isbn9787559848048    # 可能性的艺术：比较政治学
+# https://t.me/creative_code        # Creative Coding 创意编程
+# https://t.me/OGC_DLsite_Cangku    # DLsite一些游戏集散地
+# https://t.me/pieroots             # Word Power Made Easy
+# https://t.me/JanetsGrowUp         # Janet's Grow Up公告频道
+# https://t.me/baizhoutheday        # 白昼电台The Day
+# https://t.me/wanquco              # 湾区日报爱好者
+# https://t.me/anquanshangwang      # 安全上网，注意事项
+# https://t.me/xiachufang2          # 下厨房
+# https://t.me/ycps4208             # 二哈的英文學習坊
+# https://t.me/music2goodd          # 音乐时光 隧道
+# https://t.me/run_info             # 润学资料
+# https://t.me/binghequanzi         # 冰河圈子🇨🇳频道
+# https://t.me/playsales            # Google Play限免信息
+# https://t.me/whyyoutouzhele       # 李老师不是你老师
+# https://t.me/tingtalk             # 庭说 TingTalk
+# https://t.me/gravitysworm         # 万有引力之虫
+# https://t.me/trantor_library      # 川陀大学图书馆
+# https://t.me/gduudme              # GoogleDrive | AliyunDrive 幽游地影视
+# https://t.me/programthinkbooks    # 编程随想推荐书籍（非官方）#声援编程随想
+# https://t.me/gongrenwenku         # 工人思想文库
+# https://t.me/cybergraveyardcn     # 简中赛博坟场
+# https://t.me/chwebinars           # 中文社科讲座资讯
+# https://t.me/bigcrowdev           # 乌鸦观察
+# https://t.me/WeChatEssence        # 微信搬运工（旧）
+# https://t.me/DivineEngine         # DivineEngine | Channel
+# https://t.me/Enj0ysh4ring         # 雨后天晴
+# https://t.me/zhang3meme           # 张三botの烂梗研究所
+# https://t.me/acgziyuanzhan        # 涩涩私藏馆|NSFW
+#
+#
+# 还有一些频道因为种种原因，已被我划分到不适合订阅的列表，请自行取舍：
+# https://t.me/opencfdchannel # 开源社区（已经被猫猫的照片洗了）
 
 channels:
-  # - MothLib               # 飛蛾書庫（机构文章）
-  # - opencfdchannel        # 开源社区（已经被猫猫的照片洗了）
   - imbGZo                # Cast
   - vvb2060Channel        # 南宫雪珊
   - laike9m_ch            # 查询精神状态
@@ -59,4 +121,12 @@ channels:
   - fakeye                # 不求甚解
   - vitamineEpodcast      # 维生素E|经济学哲学知识分享播客
   - forwardlikehell       # 小破不入渠🌏
+  - eessej                # 天才儿童小博士🍭
+  - peter_thing           # 贪恋青春吧，少年少女
+  - tgcnz                 # Telegram 中文频道 🅥
+  - pincongessence        # 蛋挞报
+  - anki_keeper           # 速学与笔记管理艺术
+  - jp_study              # 日语学习
+  - readgoods             # 值得一看的文章
+  - freedom_watch         # 政治观察
 
