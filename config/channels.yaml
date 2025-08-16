@@ -69,47 +69,57 @@
 #
 #
 # [3] 还有一些频道因为停更时间过长(> 1 year)，已经不在适合占用你的免费订阅额度，我把他们放在下面：
-# https://t.me/ceylan_podcast       # 锡兰Ceylan 独家《深呼锡》音频~
-# https://t.me/TGgeek               # 𝗧𝗚𝗴𝗲𝗲𝗸 ♾ TG极客
-# https://t.me/gotoshare            # 程序员资源分享频道（耗子叔已离世）
-# https://t.me/yinghexiaozu         # 硬核小卒
-# https://t.me/dejavuBlog           # Dejavu's Blog（已去当兵）
-# https://t.me/isbn9787559848048    # 可能性的艺术：比较政治学
-# https://t.me/creative_code        # Creative Coding 创意编程
-# https://t.me/OGC_DLsite_Cangku    # DLsite一些游戏集散地
-# https://t.me/pieroots             # Word Power Made Easy
-# https://t.me/JanetsGrowUp         # Janet's Grow Up公告频道
-# https://t.me/baizhoutheday        # 白昼电台The Day
-# https://t.me/wanquco              # 湾区日报爱好者
-# https://t.me/anquanshangwang      # 安全上网，注意事项
-# https://t.me/xiachufang2          # 下厨房
-# https://t.me/ycps4208             # 二哈的英文學習坊
-# https://t.me/music2goodd          # 音乐时光 隧道
-# https://t.me/run_info             # 润学资料
-# https://t.me/binghequanzi         # 冰河圈子🇨🇳频道
-# https://t.me/playsales            # Google Play限免信息
-# https://t.me/whyyoutouzhele       # 李老师不是你老师
-# https://t.me/tingtalk             # 庭说 TingTalk
-# https://t.me/gravitysworm         # 万有引力之虫
-# https://t.me/trantor_library      # 川陀大学图书馆
-# https://t.me/gduudme              # GoogleDrive | AliyunDrive 幽游地影视
-# https://t.me/programthinkbooks    # 编程随想推荐书籍（非官方）#声援编程随想
-# https://t.me/gongrenwenku         # 工人思想文库
-# https://t.me/cybergraveyardcn     # 简中赛博坟场
-# https://t.me/chwebinars           # 中文社科讲座资讯
-# https://t.me/bigcrowdev           # 乌鸦观察
-# https://t.me/WeChatEssence        # 微信搬运工（旧）
-# https://t.me/DivineEngine         # DivineEngine | Channel
-# https://t.me/Enj0ysh4ring         # 雨后天晴
-# https://t.me/zhang3meme           # 张三botの烂梗研究所
-# https://t.me/acgziyuanzhan        # 涩涩私藏馆|NSFW
-# https://t.me/+7zSmwVPG3d9kNDQ1    # 黒ネズミたち | Collections
-# https://t.me/newslab2020          # 新闻实验室
-# https://t.me/kostyalair           # Kostya’s Lair
+# https://t.me/ceylan_podcast               # 锡兰Ceylan 独家《深呼锡》音频~
+# https://t.me/TGgeek                       # 𝗧𝗚𝗴𝗲𝗲𝗸 ♾ TG极客
+# https://t.me/gotoshare                    # 程序员资源分享频道（耗子叔已离世）
+# https://t.me/yinghexiaozu                 # 硬核小卒
+# https://t.me/dejavuBlog                   # Dejavu's Blog（已去当兵）
+# https://t.me/isbn9787559848048            # 可能性的艺术：比较政治学
+# https://t.me/creative_code                # Creative Coding 创意编程
+# https://t.me/OGC_DLsite_Cangku            # DLsite一些游戏集散地
+# https://t.me/pieroots                     # Word Power Made Easy
+# https://t.me/JanetsGrowUp                 # Janet's Grow Up公告频道
+# https://t.me/baizhoutheday                # 白昼电台The Day
+# https://t.me/wanquco                      # 湾区日报爱好者
+# https://t.me/anquanshangwang              # 安全上网，注意事项
+# https://t.me/xiachufang2                  # 下厨房
+# https://t.me/ycps4208                     # 二哈的英文學習坊
+# https://t.me/music2goodd                  # 音乐时光 隧道
+# https://t.me/run_info                     # 润学资料
+# https://t.me/binghequanzi                 # 冰河圈子🇨🇳频道
+# https://t.me/playsales                    # Google Play限免信息
+# https://t.me/whyyoutouzhele               # 李老师不是你老师
+# https://t.me/tingtalk                     # 庭说 TingTalk
+# https://t.me/gravitysworm                 # 万有引力之虫
+# https://t.me/trantor_library              # 川陀大学图书馆
+# https://t.me/gduudme                      # GoogleDrive | AliyunDrive 幽游地影视
+# https://t.me/programthinkbooks            # 编程随想推荐书籍（非官方）#声援编程随想
+# https://t.me/gongrenwenku                 # 工人思想文库
+# https://t.me/cybergraveyardcn             # 简中赛博坟场
+# https://t.me/chwebinars                   # 中文社科讲座资讯
+# https://t.me/bigcrowdev                   # 乌鸦观察
+# https://t.me/WeChatEssence                # 微信搬运工（旧）
+# https://t.me/DivineEngine                 # DivineEngine | Channel
+# https://t.me/Enj0ysh4ring                 # 雨后天晴
+# https://t.me/zhang3meme                   # 张三botの烂梗研究所
+# https://t.me/acgziyuanzhan                # 涩涩私藏馆|NSFW
+# https://t.me/+7zSmwVPG3d9kNDQ1            # 黒ネズミたち | Collections
+# https://t.me/newslab2020                  # 新闻实验室
+# https://t.me/kostyalair                   # Kostya’s Lair
 #
 #
+# [4] 还有非常多为国内社交媒体搬运的内容，体量巨大，内容质量参差不齐，统一放在这里：
+# https://t.me/xhsyp                        # 小红书一瞥
+# https://t.me/xiaohongshu_001              # 小红书精选
+# https://t.me/douban_read                  # 豆瓣精选
+# https://t.me/douban_goose                 # 豆瓣
+# https://t.me/weibo_one                    # 微博合集
+# https://t.me/weibo_read                   # 微博精选
+# https://t.me/weibo_1                      # 今日微博
+# https://t.me/mightyflame                  # 知乎暴论
 #
-# 还有一些频道因为种种原因，已被我划分到不适合订阅的列表，请自行取舍：
+#
+# [5] 还有一些频道因为种种原因，已被我划分到不适合订阅的列表，请自行取舍：
 # https://t.me/opencfdchannel         # 开源社区（已经被猫猫的照片洗了）
 # https://t.me/useless_project_ideas  # 程序员之家
 
