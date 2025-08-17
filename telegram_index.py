@@ -84,8 +84,12 @@ async def init_database(channels: List[str]):
 
 async def fetch_and_store_latest_ids(config_file: config.Config):
     for channel_id in config_file.channels:
-        latest_id = await client.channel_monitor.get_channel_latest_id(channel_id)
-        print(f"频道 {channel_id} 的最新消息 ID: {latest_id}")
+        try:
+            latest_id = await client.channel_monitor.get_channel_latest_id(channel_id)
+            print(f"频道 {channel_id} 的最新消息 ID: {latest_id}")
+        except Exception as e:
+            print(f"获取频道 {channel_id} 最新消息ID失败: {e}")
+            continue
 
         channel_list = query_by_name(channel_id)
         if not channel_list:
@@ -95,12 +99,15 @@ async def fetch_and_store_latest_ids(config_file: config.Config):
         else:
             old_id = channel_list[0].message_id
             if old_id != latest_id:
-                print(f"频道 {channel_id} 的历史消息ID: {old_id}，最新消息ID: {latest_id}")
+                print(f"得到 {channel_id} 的历史消息ID: {old_id}，最新消息ID: {latest_id}")
                 print(f"遍历输出区间: [{old_id+1}, {latest_id}]：")
                 for msg_id in range(old_id+1, latest_id+1):
                     notification_url = f"http://t.me/{channel_id}/{msg_id}"
-                    # print(notification_url)
-                    await client.bot.send_message_to_user(config.config_user, notification_url)
+                    try:
+                        await client.bot.send_message_to_user(config.config_user, notification_url)
+                    except Exception as e:
+                        print(f"发送消息到用户失败: {e}")
+                        continue
                 # 更新数据库中的最新消息 ID
                 update_channel(channel_id, latest_id)
                 print(f"已更新频道 {channel_id} 的最新消息 ID 为 {latest_id}")
@@ -117,7 +124,10 @@ async def main():
     print(f"读取配置:{config}, 初始化数据库")
     await init_database(config_file.channels)
     while True:
-        await fetch_and_store_latest_ids(config_file)
+        try:
+            await fetch_and_store_latest_ids(config_file)
+        except Exception as e:
+            print(f"主循环异常: {e}")
         # 每小时检查一次频道最新消息 ID
         await asyncio.sleep(3600)
 
