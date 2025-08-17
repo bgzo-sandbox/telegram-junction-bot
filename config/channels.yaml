@@ -1,7 +1,14 @@
 # [0] 频道订阅原则：
 # 1. 频率不能过高；
 # 2. 内容应该侧重个人表达，观点，而不是尽是机构的文章 / 转载的文章；
-#    例如：@MothLib                          # 飛蛾書庫（机构文章）
+# https://t.me/thesoc                       # The Sociologist
+# https://t.me/duanrss                      # 端传媒 RSS
+# https://t.me/MothLib                      # 飛蛾書庫
+# https://t.me/wsjen_rss                    # 华尔街日报(英文) RSS
+# https://t.me/XiaoZhangDuBao               # 校长读报
+# https://t.me/NewsFW                       # NFW
+# https://t.me/OverDaily                    # 乙烷日报
+#
 #
 # [1] 还有一些频道属于产品/社区的发布频道，主要更新发布日志，比如：
 # https://t.me/Tyranor                      # Tyranor 模拟器
@@ -46,6 +53,30 @@
 # https://t.me/ArchLinuxTaiwan              # Arch Linux Taiwan
 # https://t.me/gblwjb                       # iOS真后台
 # https://t.me/InstaEclipse                 # InstaEclipse
+# https://t.me/cdtchinesefeed               # 中国数字时代
+# https://t.me/lychee_wood                  # 荔枝木
+# https://t.me/freemdict                    # FreeMdict.com
+# https://t.me/IPADecrypt                   # decrypt.day Supports
+# https://t.me/googlecameraport             # Google Camera (GCam) Port Updates
+# https://t.me/open_source_community        # Open Source Community
+# https://t.me/coder_ot                     # Coder Offtopic 中文群
+# https://t.me/SSGlobal_News                # SSGlobal.co 官方群|trojan|ssr|翻墙账号购买|VPN|shadowsocksr|ss|shadowsocks|科学上网|机场|技术|时事|闲侃
+# https://t.me/joinchat/c1irPtTz-KpmMzZl    # Group
+# https://t.me/iTunesGift                   # iTunes Gift Cards
+# https://t.me/Notionso                     # Notion 中文社区
+# https://t.me/dockertutorial               # Docker
+# https://t.me/cpluspluszh                  # C++ 中文交流
+# https://t.me/MishaalAndroidNews           # Mishaal's Android News Feed
+# https://t.me/Javaer                       # Java 编程语言
+# https://t.me/linuxgram                    # Linuxgram 🐧
+# https://t.me/computer_science_and_programming  # Computer Science and Programming
+# https://t.me/machine_learning_courses     # AI and Machine Learning
+# https://t.me/webdev_trainings             # Web Development
+# https://t.me/Artificial_intelligence_in   # Artificial Intelligence
+# https://t.me/awesometrans_zh              # awesometrans 中文
+# https://t.me/onechannel4alltrans          # One Channel! 跨儿骄傲联合广播
+# https://t.me/V2EXRun                      # V2Run研究院 - Freely社区
+# https://t.me/nbtool8                      # NB助手官方群
 #
 #
 # [2] 还有一类频道，发布网络梗图，表情包，如：
@@ -70,8 +101,7 @@
 # https://t.me/ibuki_Kitakubu               # ibuki🏖🔭🎮帰宅部
 # https://t.me/dododolidadada               # 警察這裡有大麻🌿
 # https://t.me/WjwOfficial                  # ( ﾟ∀。) Official
-#
-#
+# https://t.me/getoutforchina               # 今天你想跑路了吗？？
 #
 #
 # [3] 还有一些频道因为停更时间过长(> 1 year)，已经不在适合占用你的免费订阅额度，我把他们放在下面：
@@ -119,6 +149,10 @@
 # https://t.me/lilithraws                   # Lilith Raws
 # https://t.me/LDList                       # 🌟链接收藏
 # https://t.me/LDStores                     # 稀奇古怪的仓库收藏
+# https://t.me/LinksDownload                # 下载链接
+# https://t.me/jumpto22222                  # 目录频道
+# https://t.me/appfans                      # Price Tag
+# https://t.me/onemindset                   # Mindset
 #
 #
 # [4] 还有非常多为国内社交媒体搬运的内容，体量巨大，内容质量参差不齐，统一放在这里：
@@ -138,6 +172,10 @@
 # [5] 还有一些频道因为种种原因，已被我划分到不适合订阅的列表，请自行取舍：
 # https://t.me/opencfdchannel               # 开源社区（已经被猫猫的照片洗了）
 # https://t.me/useless_project_ideas        # 程序员之家
+# https://t.me/dushufenxiang                # 读书分享(马甲)
+# https://t.me/english_learning_discuss     # 英文学习桌(马甲)
+# https://t.me/atheism_discuss              # 哲学与宗教
+# https://t.me/mffjc                        # jcnf-那坨 | 将合租进行到底
 #
 #
 # [6] 还有一些频道因为种种原因，选择清空内容，请自行取舍：
@@ -146,6 +184,7 @@
 # https://t.me/duzheshuzhai                 # 读者书摘
 # https://t.me/HCT_Giantfrisbee             # 光卡的网络斗士培训班
 # https://t.me/theguideoftelegram           # 老司机必备工具箱
+# https://t.me/MoreTube                     # 电报资源站🅥
 
 
 channels:
@@ -239,4 +278,6 @@ channels:
   - gaojiriji                 # 搞机日记
   - fuckCCPfuckGFW            # 莫得感情的公民
   - LptTech                   # AI中文社区
+  - cn_ghs                    # 色情无价
+  - mtfront                   # 椒盐豆豉剪报
 
