@@ -23,6 +23,7 @@
 ├── LICENCE
 ├── out.log # 输出日志
 ├── README.md # 项目说明文档
+├── tests # CLI 与核心路径测试
 └── src # 代码文件
     ├── client # 机器人注册、消息监听等相关代码
     │   ├── bot.py
@@ -32,8 +33,15 @@
     │   ├── channels.yaml
     │   ├── config.py
     │   ├── __init__.py
-    │   ├── secert.yaml
-    │   └── secert.yaml.bak
-    └── telegram_index.py # 机器人核心逻辑文件，包含消息处理、数据库交互等核心功能
+    │   ├── secret.yaml
+    │   └── secret.bak.yaml
+    └── telegram_index.py # click CLI 入口，负责参数解析、日志初始化、数据库与轮询调度
 ```
+
+## 当前入口结构
+
+- `src/telegram_index.py` 负责 CLI 参数解析、日志文件初始化、数据库连接创建、刷新模式与轮询模式切换。
+- `src/client/channel_monitor.py` 负责使用可配置 session name 拉取频道最新消息 ID。
+- `src/client/bot.py` 负责消息发送，不再在导入时隐式初始化全局日志。
+- `tests/test_cli.py` 负责验证 help、version、参数透传、互斥校验与日志路径展开逻辑。
 

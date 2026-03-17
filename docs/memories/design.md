@@ -17,3 +17,11 @@ Therefore, the key question becomes how to obtain the ID of the latest message f
 
 Currently, the API must be client-side, not bot-side, because bots have limitations (https://core.telegram.org/bots/api, unable to access messages from unjoined channels).
 
+## 当前实现约束补充
+
+- 入口参数优先级为 CLI 参数优先，未传入时再回退到默认值。
+- CLI 入口负责把数据库路径、session name、刷新间隔、日志路径统一传入主流程，避免硬编码散落在多个模块。
+- `--refresh` 的语义是只刷新数据库，不发送通知消息。
+- 当 `TARGET_USER` 未配置时，程序允许继续刷新数据库，但必须跳过通知发送。
+- 文档需要和 CLI 同步更新，至少包含 README 的 Usage、实施计划进度和项目记忆文档中的关键结构说明。
+

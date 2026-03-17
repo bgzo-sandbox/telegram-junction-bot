@@ -7,25 +7,22 @@
 """
 import asyncio
 import logging
+
 import config.config as config
 from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
 
-# 开启日志记录
-logging.basicConfig(
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO
-)
-# 减少 httpx 的日志输出，避免刷屏
-logging.getLogger("httpx").setLevel(logging.WARNING)
+LOGGER = logging.getLogger(__name__)
 
 async def echo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """这个处理器会响应所有私聊中的��本消息，并用同样的内容进行回复。"""
+    """响应私聊文本消息并回显。"""
     user_text = update.message.text
-    print(f"收到来自 {update.effective_user.first_name} 的消息: {user_text}")
+    LOGGER.info("收到来自 %s 的消息", update.effective_user.first_name)
     await update.message.reply_text(user_text)
-    print(f"已回复: {user_text}")
+    LOGGER.info("回显消息发送完成")
 
 async def send_message_to_user(user_id: str, message: str):
+    """向目标用户发送消息。"""
     application = (Application.builder()
                 .proxy("socks5://192.168.31.20:10800")
                .token(config.BOT_TOKEN).build())
@@ -33,7 +30,7 @@ async def send_message_to_user(user_id: str, message: str):
 
 def main() -> None:
     """启动机器人。"""
-    print("正在启动机器人...")
+    LOGGER.info("正在启动机器人")
 
     # 创建 Application 实例，暂时不配置代理
     application = Application.builder().token(config.BOT_TOKEN).build()
@@ -42,12 +39,13 @@ def main() -> None:
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, echo_handler))
 
     # 启动机器人
-    print("复读机器人已启动。按 Ctrl+C 停止。")
+    LOGGER.info("复读机器人已启动，按 Ctrl+C 停止")
     application.run_polling()
-    print("机器人已停止。")
+    LOGGER.info("机器人已停止")
 
 
 async def hello():
+    """手动发送一条测试消息。"""
     await send_message_to_user("@junction_bot_channel", "Hello world from bot!")
 
 

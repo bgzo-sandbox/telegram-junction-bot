@@ -26,17 +26,59 @@ Therefore, this project was born. It allows you to follow channels and receive u
 ### Run background
 
 ```shell
-nohup /home/bgzo/workspaces/playground/telegram-index/.venv/bin/python /home/bgzo/workspaces/playground/telegram-index/telegram_index.py >> out.log 2>&1 &
+nohup /home/bgzo/workspaces/playground/telegram-index/.venv/bin/python /home/bgzo/workspaces/playground/telegram-index/src/telegram_index.py --log-path ./logs/YYYYMMDD.log >> out.log 2>&1 &
 ```
 
 ```shell
-ps aux | grep telegram_index.py
+ps aux | grep src/telegram_index.py
 kill xxx
 ```
 
 ## Usage
 
-<!-- TODO -->
+Run help:
+
+```shell
+/home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py --help
+```
+
+Refresh database once and exit:
+
+```shell
+/home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py --refresh
+```
+
+`--refresh` 只刷新数据库中的最新消息 ID，不发送 Telegram 通知。
+
+Start with custom database, session and interval:
+
+```shell
+/home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py \
+  --db-path ./runtime/data.db \
+  --session-name prod_session \
+  --refresh-interval 15 \
+  --log-path ./logs/YYYYMMDD.log
+```
+
+Skip startup refresh and use existing database directly:
+
+```shell
+/home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py --no-refresh
+```
+
+If `TARGET_USER` is not configured, the program will still refresh the database,
+but it will skip sending Telegram notifications.
+
+Available options:
+
+- `--db-path`: SQLite 数据库文件路径，默认 `./data.db`
+- `--session-name`: Telegram 会话名称，默认 `default_session`
+- `--refresh-interval`: 轮询刷新间隔，单位分钟，默认 `60`
+- `--log-path`: 日志文件路径，支持 `YYYYMMDD` 占位符，默认 `./logs/YYYYMMDD.log`
+- `--refresh`: 执行一次索引刷新后退出
+- `--no-refresh`: 跳过启动阶段的初始化刷新
+- `--version`: 显示版本信息
+- `--help`: 显示帮助信息
 
 ## Contributing
 
