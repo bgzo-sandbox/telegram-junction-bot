@@ -84,7 +84,7 @@ Start with custom database, session and interval:
   --channels-config ./src/config/channels.yaml \
   --secret-config ./src/config/secret.yaml \
   --db-path ./runtime/data.db \
-  --session-name prod_session \
+  --session-path ./runtime/sessions/prod_session \
   --refresh-interval 15 \
   --log-path ./logs/YYYYMMDD.log
 ```
@@ -105,7 +105,7 @@ Available options:
 - `--channels-config`: 频道配置文件路径（YAML，必填）
 - `--secret-config`: 密钥配置文件路径（YAML，必填）
 - `--db-path`: SQLite 数据库文件路径，默认 `./data.db`
-- `--session-name`: Telegram 会话名称，默认 `default_session`
+- `--session-name` / `--session-path`: Telegram 会话名称或路径，默认 `default_session`
 - `--refresh-interval`: 轮询刷新间隔，单位分钟，默认 `60`
 - `--log-path`: 日志文件路径，支持 `YYYYMMDD` 占位符，默认 `./logs/YYYYMMDD.log`
 - `--refresh`: 执行一次索引刷新后退出
@@ -118,6 +118,10 @@ Available options:
 - 不再推荐使用 nohup 方式常驻执行，统一改为 systemd 托管。
 - systemd 通过环境文件传参，避免把敏感配置直接写进服务文件。
 - 包名为 tg_junction，建议通过 Poetry 管理依赖与构建流程。
+- `--session-path` 支持目录或文件路径：
+  传目录会自动落到 `default_session`，传文件路径会按该路径使用。
+- 相对路径按“当前工作目录”解析，并转换为绝对路径，避免被模块目录影响。
+- 当使用 session 路径时，程序会自动创建父目录，便于打包部署场景。
 
 ## Contributing
 

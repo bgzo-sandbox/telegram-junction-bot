@@ -5,21 +5,19 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=telegram
-Group=telegram
-WorkingDirectory=/opt/tg_junction
-EnvironmentFile=/etc/tg_junction/tg_junction.env
-ExecStart=/usr/local/bin/tg_junction \
-  --channels-config ${CHANNELS_CONFIG} \
-  --secret-config ${SECRET_CONFIG} \
-  --db-path ${DB_PATH} \
-  --session-name ${SESSION_NAME} \
-  --refresh-interval ${REFRESH_INTERVAL} \
-  --log-path ${LOG_PATH} \
-  ${EXTRA_ARGS}
+WorkingDirectory=%h/workspaces/playground/telegram-index
+EnvironmentFile=%h/.config/tg_junction/tg_junction.env
+ExecStart=/bin/sh -c '"${PYTHON_BIN}" "${PROJECT_DIR}/src/telegram_index.py" \
+  --channels-config "${CHANNELS_CONFIG}" \
+  --secret-config "${SECRET_CONFIG}" \
+  --db-path "${DB_PATH}" \
+  --session-path "${SESSION_PATH}" \
+  --refresh-interval "${REFRESH_INTERVAL}" \
+  --log-path "${LOG_PATH}" \
+  ${EXTRA_ARGS}'
 Restart=always
 RestartSec=10
 TimeoutStopSec=30
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target

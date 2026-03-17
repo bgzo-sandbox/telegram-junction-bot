@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
 import unittest
@@ -84,6 +85,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(options.secret_config_path, Path(secret_path))
         self.assertEqual(options.db_path, Path("data.db"))
         self.assertEqual(options.session_name, "default_session")
+        self.assertFalse(options.session_path_mode)
         self.assertEqual(options.refresh_interval, 60)
         self.assertEqual(options.log_path, "./logs/YYYYMMDD.log")
         self.assertFalse(options.refresh)
@@ -135,9 +137,34 @@ class CliTests(unittest.TestCase):
         self.assertEqual(options.secret_config_path, Path(secret_path))
         self.assertEqual(options.db_path, Path("runtime/custom.db"))
         self.assertEqual(options.session_name, "prod_session")
+        self.assertFalse(options.session_path_mode)
         self.assertEqual(options.refresh_interval, 15)
         self.assertEqual(options.log_path, "./runtime/YYYYMMDD.log")
         self.assertTrue(options.refresh)
+
+    @mock.patch.object(junction_cli, "run_cli")
+    def test_session_path_alias_is_forwarded(self, run_cli: mock.Mock) -> None:
+        """session-path 别名应透传到 session_name 字段。"""
+        temp_dir, channels_path, secret_path = self._create_required_config_files()
+        self.addCleanup(temp_dir.cleanup)
+        session_path = str(Path(temp_dir.name) / "sessions" / "prod_session")
+
+        result = self.runner.invoke(
+            junction_cli.cli,
+            [
+                "--channels-config",
+                channels_path,
+                "--secret-config",
+                secret_path,
+                "--session-path",
+                session_path,
+            ],
+        )
+
+        self.assertEqual(result.exit_code, 0)
+        options = run_cli.call_args.args[0]
+        self.assertEqual(options.session_name, session_path)
+        self.assertTrue(options.session_path_mode)
 
     def test_refresh_flags_conflict(self) -> None:
         """refresh 与 no-refresh 不能同时使用。"""
@@ -235,6 +262,47 @@ class FetchLatestIdsTests(unittest.IsolatedAsyncioTestCase):
             self.assertIsNotNone(channel)
             self.assertEqual(channel.message_id, 4)
             send_message.assert_not_awaited()
+
+
+class SessionPathTests(unittest.TestCase):
+    """验证 session 路径处理行为。"""
+
+    def test_normalize_session_name_creates_parent_directory(self) -> None:
+        """自定义 session 路径时应自动创建父目录。"""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            session_file = Path(temp_dir) / "sessions" / "service_session"
+            result = junction_cli.normalize_session_name(str(session_file))
+
+            self.assertEqual(result, str(session_file.resolve()))
+            self.assertTrue(session_file.parent.exists())
+
+    def test_normalize_session_name_accepts_directory(self) -> None:
+        """目录形式的 session-path 应自动补默认会话名。"""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            session_dir = Path(temp_dir) / "sessions"
+            session_dir.mkdir(parents=True, exist_ok=True)
+
+            result = junction_cli.normalize_session_name(str(session_dir))
+
+            self.assertEqual(
+                result,
+                str((session_dir / "default_session").resolve()),
+            )
+
+    def test_normalize_session_name_force_path_mode(self) -> None:
+        """force_path=True 时应将无斜杠输入也按路径处理。"""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            original_cwd = Path.cwd()
+            try:
+                os.chdir(temp_dir)
+                result = junction_cli.normalize_session_name("config", force_path=True)
+                self.assertEqual(
+                    result,
+                    str((Path(temp_dir) / "config" / "default_session").resolve()),
+                )
+                self.assertTrue((Path(temp_dir) / "config").exists())
+            finally:
+                os.chdir(original_cwd)
 
 
 if __name__ == "__main__":

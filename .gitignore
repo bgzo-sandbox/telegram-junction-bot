@@ -95,6 +95,8 @@ default_session.session-journal
 secert.yaml
 data.bak.db
 data.db
+config.session
+config.session-journal
 
 
 # Copilot

@@ -45,6 +45,7 @@ class RuntimeOptions:
     secret_config_path: Path
     db_path: Path
     session_name: str
+    session_path_mode: bool
     refresh_interval: int
     log_path: str
     refresh: bool
@@ -82,6 +83,33 @@ def create_session_factory(db_path: Path) -> sessionmaker:
     engine = create_engine(f"sqlite:///{db_path.resolve()}", echo=False)
     Base.metadata.create_all(engine)
     return sessionmaker(bind=engine)
+
+
+def normalize_session_name(session_name: str, force_path: bool = False) -> str:
+    """标准化 session 名称/路径，并在路径模式下创建父目录。"""
+    raw_value = session_name.strip()
+    if not raw_value:
+        return "default_session"
+
+    session_path = Path(raw_value).expanduser()
+    treat_as_path = force_path or (
+        session_path.is_absolute()
+        or session_path.parent != Path(".")
+        or session_path.exists()
+    )
+    if not treat_as_path:
+        return raw_value
+
+    # 允许将目录作为 --session-path 传入，自动补默认会话名。
+    if session_path.exists() and session_path.is_dir():
+        session_path = session_path / "default_session"
+    elif raw_value.endswith("/") or raw_value.endswith("\\"):
+        session_path = session_path / "default_session"
+    elif force_path and session_path.parent == Path(".") and session_path.suffix == "":
+        session_path = session_path / "default_session"
+
+    session_path.parent.mkdir(parents=True, exist_ok=True)
+    return str(session_path.resolve())
 
 
 def load_config(channels_config_path: Path, secret_config_path: Path) -> config.Config:
@@ -217,13 +245,17 @@ async def run_application(options: RuntimeOptions) -> None:
     )
     init_config(config_file)
     session_factory = create_session_factory(options.db_path)
+    normalized_session_name = normalize_session_name(
+        options.session_name,
+        force_path=options.session_path_mode,
+    )
 
     LOGGER.info(
         "启动参数 channels=%s secret=%s db_path=%s session_name=%s refresh_interval=%s log_path=%s refresh=%s no_refresh=%s",
         options.channels_config_path,
         options.secret_config_path,
         options.db_path,
-        options.session_name,
+        normalized_session_name,
         options.refresh_interval,
         options.log_path,
         options.refresh,
@@ -234,14 +266,14 @@ async def run_application(options: RuntimeOptions) -> None:
         await init_database(
             config_file.channels,
             session_factory,
-            options.session_name,
+            normalized_session_name,
         )
 
     if options.refresh:
         await fetch_and_store_latest_ids(
             config_file,
             session_factory,
-            options.session_name,
+            normalized_session_name,
             send_notifications=False,
         )
         LOGGER.info("refresh 模式执行完成，程序退出")
@@ -252,7 +284,7 @@ async def run_application(options: RuntimeOptions) -> None:
             await fetch_and_store_latest_ids(
                 config_file,
                 session_factory,
-                options.session_name,
+                normalized_session_name,
                 send_notifications=True,
             )
         except Exception:
@@ -294,6 +326,11 @@ def run_cli(options: RuntimeOptions) -> None:
     help="指定 Telegram 会话名称。",
 )
 @click.option(
+    "--session-path",
+    default=None,
+    help="指定 Telegram 会话路径（文件或目录）。",
+)
+@click.option(
     "--refresh-interval",
     default=60,
     show_default=True,
@@ -322,6 +359,7 @@ def cli(
     secret_config: Path,
     db_path: Path,
     session_name: str,
+    session_path: Optional[str],
     refresh_interval: int,
     log_path: str,
     refresh: bool,
@@ -331,11 +369,15 @@ def cli(
     if refresh and no_refresh:
         raise click.UsageError("--refresh 和 --no-refresh 不能同时使用")
 
+    session_value = session_path if session_path else session_name
+    session_path_mode = session_path is not None
+
     options = RuntimeOptions(
         channels_config_path=channels_config,
         secret_config_path=secret_config,
         db_path=db_path,
-        session_name=session_name,
+        session_name=session_value,
+        session_path_mode=session_path_mode,
         refresh_interval=refresh_interval,
         log_path=log_path,
         refresh=refresh,

@@ -21,6 +21,8 @@ Currently, the API must be client-side, not bot-side, because bots have limitati
 
 - 入口参数优先级为 CLI 参数优先，未传入时再回退到默认值。
 - `--channels-config` 与 `--secret-config` 已参数化，且必须通过 CLI 显式传入。
+- `--session-name` 已支持路径形式，且可通过别名 `--session-path` 传入。
+- `--session-path` 在路径模式下会转换为绝对路径；传目录时自动拼接 `default_session`。
 - CLI 入口负责把数据库路径、session name、刷新间隔、日志路径统一传入主流程，避免硬编码散落在多个模块。
 - `--refresh` 的语义是只刷新数据库，不发送通知消息。
 - 当 `TARGET_USER` 未配置时，程序允许继续刷新数据库，但必须跳过通知发送。
