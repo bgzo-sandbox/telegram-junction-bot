@@ -23,15 +23,39 @@ Therefore, this project was born. It allows you to follow channels and receive u
 
 ## Getting Started
 
-### Run background
+### Package and Install (Poetry)
 
 ```shell
-nohup /home/bgzo/workspaces/playground/telegram-index/.venv/bin/python /home/bgzo/workspaces/playground/telegram-index/src/telegram_index.py --log-path ./logs/YYYYMMDD.log >> out.log 2>&1 &
+poetry install
+poetry build
+```
+
+After installation, the CLI command is:
+
+```shell
+tg_junction --help
+```
+
+### Run with systemd
+
+Copy service template and env file:
+
+```shell
+sudo mkdir -p /etc/tg_junction
+sudo cp deploy/systemd/tg_junction.service /etc/systemd/system/
+sudo cp deploy/systemd/tg_junction.env.example /etc/tg_junction/tg_junction.env
+```
+
+Edit config values in /etc/tg_junction/tg_junction.env, then:
+
+```shell
+sudo systemctl daemon-reload
+sudo systemctl enable --now tg_junction
+sudo systemctl status tg_junction
 ```
 
 ```shell
-ps aux | grep src/telegram_index.py
-kill xxx
+journalctl -u tg_junction -f
 ```
 
 ## Usage
@@ -45,7 +69,10 @@ Run help:
 Refresh database once and exit:
 
 ```shell
-/home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py --refresh
+/home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py \
+  --channels-config ./src/config/channels.yaml \
+  --secret-config ./src/config/secret.yaml \
+  --refresh
 ```
 
 `--refresh` 只刷新数据库中的最新消息 ID，不发送 Telegram 通知。
@@ -54,6 +81,8 @@ Start with custom database, session and interval:
 
 ```shell
 /home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py \
+  --channels-config ./src/config/channels.yaml \
+  --secret-config ./src/config/secret.yaml \
   --db-path ./runtime/data.db \
   --session-name prod_session \
   --refresh-interval 15 \
@@ -66,11 +95,15 @@ Skip startup refresh and use existing database directly:
 /home/bgzo/workspaces/playground/telegram-index/.venv/bin/python src/telegram_index.py --no-refresh
 ```
 
+`--channels-config` 和 `--secret-config` 是必填参数。
+
 If `TARGET_USER` is not configured, the program will still refresh the database,
 but it will skip sending Telegram notifications.
 
 Available options:
 
+- `--channels-config`: 频道配置文件路径（YAML，必填）
+- `--secret-config`: 密钥配置文件路径（YAML，必填）
 - `--db-path`: SQLite 数据库文件路径，默认 `./data.db`
 - `--session-name`: Telegram 会话名称，默认 `default_session`
 - `--refresh-interval`: 轮询刷新间隔，单位分钟，默认 `60`
@@ -79,6 +112,12 @@ Available options:
 - `--no-refresh`: 跳过启动阶段的初始化刷新
 - `--version`: 显示版本信息
 - `--help`: 显示帮助信息
+
+## Deployment Notes
+
+- 不再推荐使用 nohup 方式常驻执行，统一改为 systemd 托管。
+- systemd 通过环境文件传参，避免把敏感配置直接写进服务文件。
+- 包名为 tg_junction，建议通过 Poetry 管理依赖与构建流程。
 
 ## Contributing
 

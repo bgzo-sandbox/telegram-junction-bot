@@ -17,6 +17,7 @@ if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
 import telegram_index
+import tg_junction.cli as junction_cli
 
 
 class CliTests(unittest.TestCase):
@@ -24,6 +25,24 @@ class CliTests(unittest.TestCase):
 
     def setUp(self) -> None:
         self.runner = CliRunner()
+
+    def _create_required_config_files(self) -> tuple[tempfile.TemporaryDirectory, str, str]:
+        """创建测试用 channels/secret 配置文件。"""
+        temp_dir = tempfile.TemporaryDirectory()
+        root = Path(temp_dir.name)
+
+        channels_path = root / "channels.yaml"
+        channels_path.write_text("channels:\n  - channel_a\n", encoding="utf-8")
+
+        secret_path = root / "secret.yaml"
+        secret_path.write_text(
+            "API_ID: '1'\n"
+            "API_HASH: hash\n"
+            "BOT_TOKEN: token\n"
+            "TARGET_USER: user\n",
+            encoding="utf-8",
+        )
+        return temp_dir, str(channels_path), str(secret_path)
 
     def test_help_outputs_options(self) -> None:
         """帮助信息应展示关键参数。"""
@@ -35,18 +54,34 @@ class CliTests(unittest.TestCase):
 
     def test_version_output(self) -> None:
         """版本命令应输出当前版本。"""
-        result = self.runner.invoke(telegram_index.cli, ["--version"])
+        result = self.runner.invoke(junction_cli.cli, ["--version"])
 
         self.assertEqual(result.exit_code, 0)
-        self.assertIn(telegram_index.APP_VERSION, result.output)
+        self.assertIn(junction_cli.APP_VERSION, result.output)
 
-    @mock.patch.object(telegram_index, "run_cli")
-    def test_default_options_are_forwarded(self, run_cli: mock.Mock) -> None:
-        """默认参数应按预期透传到运行时配置。"""
-        result = self.runner.invoke(telegram_index.cli, [])
+    @mock.patch.object(junction_cli, "run_cli")
+    def test_required_config_options_are_forwarded(
+        self,
+        run_cli: mock.Mock,
+    ) -> None:
+        """必填配置参数应透传到运行时配置。"""
+        temp_dir, channels_path, secret_path = self._create_required_config_files()
+        self.addCleanup(temp_dir.cleanup)
+
+        result = self.runner.invoke(
+            junction_cli.cli,
+            [
+                "--channels-config",
+                channels_path,
+                "--secret-config",
+                secret_path,
+            ],
+        )
 
         self.assertEqual(result.exit_code, 0)
         options = run_cli.call_args.args[0]
+        self.assertEqual(options.channels_config_path, Path(channels_path))
+        self.assertEqual(options.secret_config_path, Path(secret_path))
         self.assertEqual(options.db_path, Path("data.db"))
         self.assertEqual(options.session_name, "default_session")
         self.assertEqual(options.refresh_interval, 60)
@@ -54,10 +89,34 @@ class CliTests(unittest.TestCase):
         self.assertFalse(options.refresh)
         self.assertFalse(options.no_refresh)
 
-    @mock.patch.object(telegram_index, "run_cli")
+    def test_missing_required_config_options_fails(self) -> None:
+        """未传入必填配置参数时应失败。"""
+        result = self.runner.invoke(junction_cli.cli, [])
+
+        self.assertNotEqual(result.exit_code, 0)
+        self.assertIn("--channels-config", result.output)
+
+        temp_dir, channels_path, _ = self._create_required_config_files()
+        self.addCleanup(temp_dir.cleanup)
+        result = self.runner.invoke(
+            junction_cli.cli,
+            ["--channels-config", channels_path],
+        )
+
+        self.assertNotEqual(result.exit_code, 0)
+        self.assertIn("--secret-config", result.output)
+
+    @mock.patch.object(junction_cli, "run_cli")
     def test_custom_options_are_forwarded(self, run_cli: mock.Mock) -> None:
         """自定义参数应覆盖默认值。"""
+        temp_dir, channels_path, secret_path = self._create_required_config_files()
+        self.addCleanup(temp_dir.cleanup)
+
         args = [
+            "--channels-config",
+            channels_path,
+            "--secret-config",
+            secret_path,
             "--db-path",
             "./runtime/custom.db",
             "--session-name",
@@ -68,10 +127,12 @@ class CliTests(unittest.TestCase):
             "./runtime/YYYYMMDD.log",
             "--refresh",
         ]
-        result = self.runner.invoke(telegram_index.cli, args)
+        result = self.runner.invoke(junction_cli.cli, args)
 
         self.assertEqual(result.exit_code, 0)
         options = run_cli.call_args.args[0]
+        self.assertEqual(options.channels_config_path, Path(channels_path))
+        self.assertEqual(options.secret_config_path, Path(secret_path))
         self.assertEqual(options.db_path, Path("runtime/custom.db"))
         self.assertEqual(options.session_name, "prod_session")
         self.assertEqual(options.refresh_interval, 15)
@@ -80,9 +141,19 @@ class CliTests(unittest.TestCase):
 
     def test_refresh_flags_conflict(self) -> None:
         """refresh 与 no-refresh 不能同时使用。"""
+        temp_dir, channels_path, secret_path = self._create_required_config_files()
+        self.addCleanup(temp_dir.cleanup)
+
         result = self.runner.invoke(
-            telegram_index.cli,
-            ["--refresh", "--no-refresh"],
+            junction_cli.cli,
+            [
+                "--channels-config",
+                channels_path,
+                "--secret-config",
+                secret_path,
+                "--refresh",
+                "--no-refresh",
+            ],
         )
 
         self.assertNotEqual(result.exit_code, 0)
@@ -90,7 +161,7 @@ class CliTests(unittest.TestCase):
 
     def test_log_path_date_placeholder(self) -> None:
         """日志路径中的日期占位符应被正确展开。"""
-        result = telegram_index.resolve_log_path(
+        result = junction_cli.resolve_log_path(
             "./logs/YYYYMMDD.log",
             datetime(2026, 3, 17, 8, 30, 0),
         )
@@ -107,28 +178,28 @@ class FetchLatestIdsTests(unittest.IsolatedAsyncioTestCase):
             session_factory = telegram_index.create_session_factory(
                 Path(temp_dir) / "runtime.db"
             )
-            telegram_index.upsert_channel(session_factory, "channel_a", 1)
-            config_file = telegram_index.config.Config([], "", "", "", "")
+            junction_cli.upsert_channel(session_factory, "channel_a", 1)
+            config_file = junction_cli.config.Config([], "", "", "", "")
             config_file.channels = ["channel_a"]
-            telegram_index.config.config_user = "@target_user"
+            junction_cli.config.config_user = "@target_user"
 
             with mock.patch.object(
-                telegram_index.client.channel_monitor,
+                junction_cli.client.channel_monitor,
                 "get_channel_latest_id",
                 new=mock.AsyncMock(return_value=3),
             ), mock.patch.object(
-                telegram_index.client.bot,
+                junction_cli.client.bot,
                 "send_message_to_user",
                 new=mock.AsyncMock(),
             ) as send_message:
-                await telegram_index.fetch_and_store_latest_ids(
+                await junction_cli.fetch_and_store_latest_ids(
                     config_file,
                     session_factory,
                     "session_a",
                     send_notifications=False,
                 )
 
-            channel = telegram_index.get_channel_by_name(session_factory, "channel_a")
+            channel = junction_cli.get_channel_by_name(session_factory, "channel_a")
             self.assertIsNotNone(channel)
             self.assertEqual(channel.message_id, 3)
             send_message.assert_not_awaited()
@@ -136,31 +207,31 @@ class FetchLatestIdsTests(unittest.IsolatedAsyncioTestCase):
     async def test_missing_target_user_skips_notification(self) -> None:
         """未配置 target user 时不应发送消息。"""
         with tempfile.TemporaryDirectory() as temp_dir:
-            session_factory = telegram_index.create_session_factory(
+            session_factory = junction_cli.create_session_factory(
                 Path(temp_dir) / "runtime.db"
             )
-            telegram_index.upsert_channel(session_factory, "channel_b", 2)
-            config_file = telegram_index.config.Config([], "", "", "", "")
+            junction_cli.upsert_channel(session_factory, "channel_b", 2)
+            config_file = junction_cli.config.Config([], "", "", "", "")
             config_file.channels = ["channel_b"]
-            telegram_index.config.config_user = ""
+            junction_cli.config.config_user = ""
 
             with mock.patch.object(
-                telegram_index.client.channel_monitor,
+                junction_cli.client.channel_monitor,
                 "get_channel_latest_id",
                 new=mock.AsyncMock(return_value=4),
             ), mock.patch.object(
-                telegram_index.client.bot,
+                junction_cli.client.bot,
                 "send_message_to_user",
                 new=mock.AsyncMock(),
             ) as send_message:
-                await telegram_index.fetch_and_store_latest_ids(
+                await junction_cli.fetch_and_store_latest_ids(
                     config_file,
                     session_factory,
                     "session_b",
                     send_notifications=True,
                 )
 
-            channel = telegram_index.get_channel_by_name(session_factory, "channel_b")
+            channel = junction_cli.get_channel_by_name(session_factory, "channel_b")
             self.assertIsNotNone(channel)
             self.assertEqual(channel.message_id, 4)
             send_message.assert_not_awaited()

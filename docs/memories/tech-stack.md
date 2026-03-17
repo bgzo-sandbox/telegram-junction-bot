@@ -16,9 +16,13 @@
 3. SQLite: 数据库
 4. Click: CLI 参数解析与帮助信息生成
 5. unittest: 基础自动化测试
+6. Poetry: 依赖管理与打包发布
+7. systemd: 生产环境常驻进程管理
 
 ## 当前约定
 
 - CLI 使用 `click`，避免继续手写参数解析。
 - 基础测试优先覆盖 CLI 行为，包括 help、version、默认值、自定义参数和互斥报错。
+- 发布流程优先使用 Poetry，包名固定为 tg_junction。
+- 常驻运行统一使用 systemd，而非 nohup。
 

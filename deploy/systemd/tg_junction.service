@@ -1,0 +1,25 @@
+[Unit]
+Description=tg_junction telegram channel notifier service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=telegram
+Group=telegram
+WorkingDirectory=/opt/tg_junction
+EnvironmentFile=/etc/tg_junction/tg_junction.env
+ExecStart=/usr/local/bin/tg_junction \
+  --channels-config ${CHANNELS_CONFIG} \
+  --secret-config ${SECRET_CONFIG} \
+  --db-path ${DB_PATH} \
+  --session-name ${SESSION_NAME} \
+  --refresh-interval ${REFRESH_INTERVAL} \
+  --log-path ${LOG_PATH} \
+  ${EXTRA_ARGS}
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

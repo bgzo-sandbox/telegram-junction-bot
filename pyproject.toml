@@ -1,0 +1,30 @@
+[project]
+name = "tg_junction"
+version = "0.1.0"
+description = "Telegram channel message index and notification service"
+readme = "README.md"
+requires-python = ">=3.12,<4.0"
+license = "AGPL-3.0"
+authors = [{ name = "bGZo" }]
+dependencies = [
+  "click>=8.3.0,<9.0.0",
+  "pyyaml>=6.0.2,<7.0.0",
+  "sqlalchemy>=2.0.43,<3.0.0",
+  "pyrogram>=2.0.106,<3.0.0",
+  "python-telegram-bot>=22.3,<23.0",
+  "pysocks>=1.7.1,<2.0.0"
+]
+
+[project.scripts]
+tg_junction = "tg_junction.cli:cli"
+
+[tool.poetry]
+packages = [
+  { include = "tg_junction", from = "src" },
+  { include = "client", from = "src" },
+  { include = "config", from = "src" }
+]
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
