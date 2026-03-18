@@ -10,7 +10,7 @@ import logging
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import List, Optional
+from typing import Callable, List, Optional
 
 import click
 import yaml
@@ -62,17 +62,89 @@ def resolve_log_path(
     return Path(resolved)
 
 
+class DailyPathFileHandler(logging.Handler):
+    """根据当前日期动态切换目标日志文件。"""
+
+    def __init__(
+        self,
+        log_path_pattern: str,
+        now_provider: Optional[Callable[[], datetime]] = None,
+    ) -> None:
+        super().__init__()
+        self.log_path_pattern = log_path_pattern
+        self.now_provider = now_provider or datetime.now
+        self._current_log_path: Optional[Path] = None
+        self._file_handler: Optional[logging.FileHandler] = None
+
+    @property
+    def current_log_path(self) -> Optional[Path]:
+        """返回当前正在写入的日志文件路径。"""
+        return self._current_log_path
+
+    def _build_file_handler(self, log_path: Path) -> logging.FileHandler:
+        """为目标日期文件创建底层 FileHandler。"""
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        file_handler.setLevel(self.level)
+        if self.formatter is not None:
+            file_handler.setFormatter(self.formatter)
+        return file_handler
+
+    def _refresh_handler(self) -> None:
+        """如日期变化则切换到底层文件处理器。"""
+        next_log_path = resolve_log_path(
+            self.log_path_pattern,
+            current_time=self.now_provider(),
+        )
+        if next_log_path == self._current_log_path and self._file_handler is not None:
+            return
+
+        previous_handler = self._file_handler
+        self._file_handler = self._build_file_handler(next_log_path)
+        self._current_log_path = next_log_path
+        if previous_handler is not None:
+            previous_handler.close()
+
+    def setFormatter(self, fmt: logging.Formatter) -> None:
+        """同步更新当前底层 handler 的 formatter。"""
+        super().setFormatter(fmt)
+        if self._file_handler is not None:
+            self._file_handler.setFormatter(fmt)
+
+    def emit(self, record: logging.LogRecord) -> None:
+        """写日志前检查是否需要切换到当天文件。"""
+        self.acquire()
+        try:
+            self._refresh_handler()
+            if self._file_handler is not None:
+                self._file_handler.emit(record)
+        finally:
+            self.release()
+
+    def close(self) -> None:
+        """关闭底层文件句柄。"""
+        try:
+            if self._file_handler is not None:
+                self._file_handler.close()
+                self._file_handler = None
+        finally:
+            super().close()
+
+
 def setup_logging(log_path_pattern: str) -> Path:
     """初始化文件日志并返回最终日志路径。"""
-    log_path = resolve_log_path(log_path_pattern)
-    log_path.parent.mkdir(parents=True, exist_ok=True)
+    file_handler = DailyPathFileHandler(log_path_pattern)
+    file_handler.setLevel(logging.INFO)
+    file_handler.setFormatter(
+        logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+    )
     logging.basicConfig(
-        filename=log_path,
         level=logging.INFO,
-        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        handlers=[file_handler],
         force=True,
     )
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    log_path = resolve_log_path(log_path_pattern)
     LOGGER.info("日志初始化完成: %s", log_path)
     return log_path
 

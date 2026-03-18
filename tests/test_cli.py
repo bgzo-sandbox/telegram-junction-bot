@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 import tempfile
@@ -194,6 +195,44 @@ class CliTests(unittest.TestCase):
         )
 
         self.assertEqual(result, Path("logs/20260317.log"))
+
+
+class LoggingTests(unittest.TestCase):
+    """验证日志文件会按日期动态切换。"""
+
+    def test_daily_path_file_handler_switches_file_by_date(self) -> None:
+        """跨天写日志时应自动切换到新文件。"""
+        current_time = datetime(2026, 3, 17, 23, 59, 0)
+
+        def now_provider() -> datetime:
+            return current_time
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            handler = junction_cli.DailyPathFileHandler(
+                str(Path(temp_dir) / "YYYYMMDD.log"),
+                now_provider=now_provider,
+            )
+            handler.setFormatter(logging.Formatter("%(message)s"))
+
+            logger = logging.getLogger("test.daily.log.handler")
+            logger.handlers = []
+            logger.addHandler(handler)
+            logger.setLevel(logging.INFO)
+            logger.propagate = False
+
+            logger.info("day-one")
+            current_time = datetime(2026, 3, 18, 0, 1, 0)
+            logger.info("day-two")
+
+            handler.close()
+            logger.handlers = []
+
+            first_log = Path(temp_dir) / "20260317.log"
+            second_log = Path(temp_dir) / "20260318.log"
+            self.assertTrue(first_log.exists())
+            self.assertTrue(second_log.exists())
+            self.assertIn("day-one", first_log.read_text(encoding="utf-8"))
+            self.assertIn("day-two", second_log.read_text(encoding="utf-8"))
 
 
 class FetchLatestIdsTests(unittest.IsolatedAsyncioTestCase):
