@@ -53,4 +53,11 @@
 - `src/client/channel_monitor.py` 负责使用可配置 session name 拉取频道最新消息 ID。
 - `src/client/bot.py` 负责消息发送，不再在导入时隐式初始化全局日志。
 - `tests/test_cli.py` 负责验证 help、version、参数透传、互斥校验与日志路径展开逻辑。
+- `secret.yaml` 支持 `TARGET_ADMIN_LIST` 管理员列表配置，启动阶段会执行类型校验并在非法时直接失败。
+- `src/client/bot.py` 已接入管理员命令处理：`/start`、`/version`、`/status`。
+- `src/client/bot.py` 支持管理员 `/add`、`/remove` 命令：动态增删频道。
+- 命令轮询启动时会调用 Telegram `setMyCommands`，自动展示命令菜单。
+- `channel_lastest_id` 表新增 `updated_at` 字段，用于状态查询最近索引时间（兼容旧库自动补列）。
+- CLI 主流程新增日报协程：按服务器本地时间每天 `00:00` 广播上一日索引增量与发送失败率。
+- `/add` 成功后仅在 `channels.yaml` 文件末尾追加一行频道配置，避免全量重写。
 

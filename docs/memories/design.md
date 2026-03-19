@@ -26,6 +26,12 @@ Currently, the API must be client-side, not bot-side, because bots have limitati
 - CLI 入口负责把数据库路径、session name、刷新间隔、日志路径统一传入主流程，避免硬编码散落在多个模块。
 - `--refresh` 的语义是只刷新数据库，不发送通知消息。
 - 当 `TARGET_USER` 未配置时，程序允许继续刷新数据库，但必须跳过通知发送。
+- `TARGET_ADMIN_LIST` 用于管理员命令和告警接收方配置；启动时必须通过列表结构校验，非法值需快速失败并给出清晰错误。
+- 非 `--refresh` 模式下，索引轮询与 Bot 命令轮询并行执行；命令处理仅对管理员开放。
+- `/status` 数据来源统一走数据库，展示已索引频道数量与最近一次索引时间。
+- 日报按服务器本地时间触发（固定每天 `00:00`），避免额外时区配置复杂度。
+- `/add` 负责“校验频道可访问 + 写库 + 末尾追加配置”；`/remove` 仅删库不改配置文件。
+- 机器人启动后需自动注册命令菜单，降低管理员手动输入命令成本。
 - 发布路径采用 Poetry 构建并产出 tg_junction 包。
 - 常驻部署路径采用 systemd，配置通过 EnvironmentFile 注入。
 - 文档需要和 CLI 同步更新，至少包含 README 的 Usage、实施计划进度和项目记忆文档中的关键结构说明。

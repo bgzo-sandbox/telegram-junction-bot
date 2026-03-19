@@ -100,6 +100,9 @@ Skip startup refresh and use existing database directly:
 If `TARGET_USER` is not configured, the program will still refresh the database,
 but it will skip sending Telegram notifications.
 
+`TARGET_ADMIN_LIST` 用于声明管理员用户 ID 列表（支持整数与纯数字字符串）。
+该列表用于后续管理员命令鉴权和系统告警推送，建议至少配置 1 个管理员。
+
 Available options:
 
 - `--channels-config`: 频道配置文件路径（YAML，必填）
@@ -112,6 +115,28 @@ Available options:
 - `--no-refresh`: 跳过启动阶段的初始化刷新
 - `--version`: 显示版本信息
 - `--help`: 显示帮助信息
+
+### Admin Commands
+
+在正常轮询模式（非 `--refresh`）下，程序会同时启动 Bot 命令轮询。
+仅 `TARGET_ADMIN_LIST` 中的管理员可以执行以下命令：
+
+- `/start`: 检测服务是否在线。
+- `/version`: 查看当前版本和进程启动时间。
+- `/status`: 查看已索引频道数量与最近一次索引时间。
+- `/add <频道链接>`: 动态添加频道，写入数据库并在 `channels.yaml` 末尾追加配置。
+- `/remove <频道链接>`: 动态移除频道，仅删除数据库记录，不修改 `channels.yaml`。
+
+机器人启动后会自动注册命令菜单（Telegram 输入框左侧菜单），
+可直接点选命令，无需手动完整输入。
+
+当索引过程中出现频道不可访问（删除、封禁、权限异常等）时，
+系统会立即向管理员发送告警消息。
+
+系统会在服务器本地时间每天 `00:00` 自动向管理员发送日报，内容包括：
+
+- 当日索引新增数量
+- 消息发送失败率
 
 ## Deployment Notes
 

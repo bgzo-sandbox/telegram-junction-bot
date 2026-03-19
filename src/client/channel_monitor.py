@@ -75,6 +75,29 @@ class TelegramChannelMonitor:
         finally:
             await self.client.stop()
 
+    async def get_channel_metadata(self, channel_name: str) -> tuple[str, Optional[int]]:
+        """返回频道名称与最新消息 ID。"""
+        try:
+            if channel_name.startswith("@"):
+                channel_name = channel_name[1:]
+
+            await self.client.start()
+            chat = await self.client.get_chat(channel_name)
+            channel_title = chat.title or channel_name
+
+            latest_id: Optional[int] = None
+            async for message in self.client.get_chat_history(channel_name, limit=1):
+                latest_id = message.id
+                break
+
+            LOGGER.info("获取频道 %s 元数据成功", channel_name)
+            return channel_title, latest_id
+        except Exception:
+            LOGGER.exception("获取频道 %s 元数据失败", channel_name)
+            raise
+        finally:
+            await self.client.stop()
+
 
 async def get_channel_latest_url(
     channel_name: str,
@@ -98,6 +121,18 @@ async def get_channel_latest_id(
     """便捷函数，返回频道最新消息 ID。"""
     monitor = TelegramChannelMonitor(api_id, api_hash, session_name, proxy)
     return await monitor.get_latest_message_id(channel_name)
+
+
+async def get_channel_metadata(
+    channel_name: str,
+    api_id: str = config.config.API_ID,
+    api_hash: str = config.config.API_HASH,
+    proxy: Optional[dict] = config.config.PROXY,
+    session_name: str = DEFAULT_SESSION_NAME,
+) -> tuple[str, Optional[int]]:
+    """便捷函数，返回频道名称与最新消息 ID。"""
+    monitor = TelegramChannelMonitor(api_id, api_hash, session_name, proxy)
+    return await monitor.get_channel_metadata(channel_name)
 
 
 if __name__ == "__main__":
