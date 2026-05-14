@@ -1,15 +1,15 @@
-[![Contributors](https://img.shields.io/github/contributors/bGZo/playground.svg?style=for-the-badge)](https://github.com/bGZo/playground/graphs/contributors)
-[![Forks](https://img.shields.io/github/forks/bGZo/playground.svg?style=for-the-badge)](https://github.com/bGZo/playground/network/members)
-[![Stargazers](https://img.shields.io/github/stars/bGZo/playground.svg?style=for-the-badge)](https://github.com/bGZo/playground/stargazers)
-[![Issues](https://img.shields.io/github/issues/bGZo/playground.svg?style=for-the-badge)](https://github.com/bGZo/playground/issues)
-[![Licence](https://img.shields.io/github/license/bGZo/playground.svg?style=for-the-badge)](https://github.com/bGZo/playground/blob/template/LICENCE)
+[![Contributors](https://img.shields.io/github/contributors/bgzo-sandbox/telegram-junction-bot.svg?style=for-the-badge)](https://github.com/bgzo-sandbox/telegram-junction-bot/graphs/contributors)
+[![Forks](https://img.shields.io/github/forks/bgzo-sandbox/telegram-junction-bot.svg?style=for-the-badge)](https://github.com/bgzo-sandbox/telegram-junction-bot/network/members)
+[![Stargazers](https://img.shields.io/github/stars/bgzo-sandbox/telegram-junction-bot.svg?style=for-the-badge)](https://github.com/bgzo-sandbox/telegram-junction-bot/stargazers)
+[![Issues](https://img.shields.io/github/issues/bgzo-sandbox/telegram-junction-bot.svg?style=for-the-badge)](https://github.com/bgzo-sandbox/telegram-junction-bot/issues)
+[![Licence](https://img.shields.io/github/license/bgzo-sandbox/telegram-junction-bot.svg?style=for-the-badge)](https://github.com/bgzo-sandbox/telegram-junction-bot/blob/template/LICENCE)
 [![Telegram](https://img.shields.io/badge/-telegram-black.svg?style=for-the-badge&logo=telegram&colorB=555)](https://t.me/imbGZo)
 
 # A Message Notifications Bot for Subscribe Channel 
 
 This telegram bot is a replacement for @junction_bot.
 
-Check what channels I was following via: https://github.com/bGZo/playground/blob/2025/08/telegram-index-bot-python/config/channels.yaml
+Check what channels I was following via: https://github.com/bgzo-sandbox/telegram-junction-bot/blob/main/config/channels.yaml
 
 > [!NOTE]
 > The initial intention behind this project was to provide an open-source alternative to `@junction_bot`. Currently, the project is essentially a toy, as it only implements message notifications and completely lacks any secondary message processing logic (including message copying, etc.).
@@ -164,8 +164,8 @@ Don't forget to give the project a star! Thanks again!
 
 Top contributors:
 
-<a href="https://github.com/bGZo/playground/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=bGZo/playground" alt="contrib.rocks image" />
+<a href="https://github.com/bgzo-sandbox/telegram-junction-bot/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=bgzo-sandbox/telegram-junction-bot" alt="contrib.rocks image" />
 </a>
 
 ## License

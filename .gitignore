@@ -104,3 +104,6 @@ config.session-journal
 !.github/.bak/instructions-lang-default-disable/*
 .github/.bak/*.md
 .github/.bak/deprecated
+
+# vibe coding
+docs/implementation-plans/*.md
